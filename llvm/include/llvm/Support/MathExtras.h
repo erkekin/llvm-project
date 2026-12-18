@@ -378,7 +378,7 @@ constexpr uint64_t NextPowerOf2(uint64_t A) {
 /// Returns the power of two which is greater than or equal to the given value.
 /// Essentially, it is a ceil operation across the domain of powers of two.
 inline uint64_t PowerOf2Ceil(uint64_t A) {
-  if (!A || A > UINT64_MAX / 2)
+  if (!A || A > (UINT64_C(1) << 63))
     return 0;
   return UINT64_C(1) << Log2_64_Ceil(A);
 }

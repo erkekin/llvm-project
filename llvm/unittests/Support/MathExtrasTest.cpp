@@ -151,6 +151,10 @@ TEST(MathExtras, PowerOf2Ceil) {
   EXPECT_EQ(0U, PowerOf2Ceil(0U));
   EXPECT_EQ(8U, PowerOf2Ceil(8U));
   EXPECT_EQ(8U, PowerOf2Ceil(7U));
+  EXPECT_EQ(UINT64_C(1) << 63, PowerOf2Ceil(UINT64_C(1) << 63));
+  EXPECT_EQ(UINT64_C(1) << 63, PowerOf2Ceil((UINT64_C(1) << 63) - 1));
+  EXPECT_EQ(0U, PowerOf2Ceil((UINT64_C(1) << 63) + 1));
+  EXPECT_EQ(0U, PowerOf2Ceil(UINT64_MAX));
 }
 
 TEST(MathExtras, ConstantLog2) {
