@@ -196,6 +196,8 @@ bool operator==(const Value &L, const Value &R) {
     // So we avoid floating point promotion for exact comparisons.
     if (L.Type == Value::T_Integer || R.Type == Value::T_Integer)
       return L.getAsInteger() == R.getAsInteger();
+    if (L.Type == Value::T_UINT64 && R.Type == Value::T_UINT64)
+      return L.getAsUINT64() == R.getAsUINT64();
     return *L.getAsNumber() == *R.getAsNumber();
   case Value::String:
     return *L.getAsString() == *R.getAsString();

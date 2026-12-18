@@ -434,6 +434,18 @@ TEST(JSONTest, U64Integers) {
     EXPECT_TRUE(!!Doc->getAsNumber());
   }
 
+  // Test 2^63 as a double (not representable as int64_t) and distinct UINT64s.
+  {
+    llvm::Expected<Value> Doc = parse("9223372036854775808.0");
+    EXPECT_TRUE(!!Doc);
+    EXPECT_EQ(Doc->getAsInteger(), std::nullopt);
+    EXPECT_NE(*Doc, Value(std::numeric_limits<int64_t>::min()));
+
+    Value U1(uint64_t{1} << 63);
+    Value U2((uint64_t{1} << 63) + 1);
+    EXPECT_NE(U1, U2);
+  }
+
   // Test with a negative number that is too small for 64 bits.
   {
     const char *Str = "-18446744073709551615";

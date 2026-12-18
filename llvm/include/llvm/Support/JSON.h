@@ -440,7 +440,7 @@ public:
       double D = as<double>();
       if (LLVM_LIKELY(std::modf(D, &D) == 0.0 &&
                       D >= double(std::numeric_limits<int64_t>::min()) &&
-                      D <= double(std::numeric_limits<int64_t>::max())))
+                      D < double(std::numeric_limits<int64_t>::max())))
         return D;
     }
     return std::nullopt;
